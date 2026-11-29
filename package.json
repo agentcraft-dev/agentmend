@@ -57,7 +57,8 @@
     "build": "tsc -p .",
     "pretest": "npm run build",
     "test": "node --import tsx --test test/*.test.ts",
-    "prepublishOnly": "npm test"
+    "prepublishOnly": "npm test",
+    "prepare": "npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

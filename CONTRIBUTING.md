@@ -47,4 +47,4 @@ Add it under `src/detectors/`, register it in `src/detectors/index.ts`, describe
 
 ## Reporting a format change
 
-Agent log formats change without notice. If sessions are missing, run `npx agentmend doctor` and open an issue with its output. It contains no log content.
+Agent log formats change without notice. If sessions are missing, run `agentmend doctor` and open an issue with its output. It contains no log content.

@@ -53,8 +53,8 @@ export function renderSummary(a: Analysis, opts: { limit?: number; title?: strin
     out.push("");
   }
   if (sorted.length > 8) out.push(dim(`  … and ${sorted.length - 8} more projects`), "");
-  out.push(`  ${dim("Next:")} cd into a repo and run ${cyan("npx agentmend fix")} to preview the AGENTS.md diff, or ${cyan("npx agentmend card")} for a shareable report card.`);
-  out.push(`  ${dim("Want judgment, not just counting? Tell your agent:")} ${cyan('run "npx agentmend brief" and follow it')}`);
+  out.push(`  ${dim("Next:")} cd into a repo and run ${cyan("agentmend fix")} to preview the AGENTS.md diff, or ${cyan("agentmend card")} for a shareable report card.`);
+  out.push(`  ${dim("Want judgment, not just counting? Tell your agent:")} ${cyan('run "agentmend brief" and follow it')}`);
   out.push("");
   return out.join("\n");
 }

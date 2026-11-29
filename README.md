@@ -1,40 +1,48 @@
-# agentmend
+<h1 align="center">agentmend</h1>
 
-[![CI](https://github.com/agentcraft-dev/agentmend/actions/workflows/ci.yml/badge.svg)](https://github.com/agentcraft-dev/agentmend/actions/workflows/ci.yml)
-[![npm](https://img.shields.io/npm/v/agentmend)](https://www.npmjs.com/package/agentmend)
-[![license: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-![dependencies: 0](https://img.shields.io/badge/dependencies-0-brightgreen)
+<p align="center"><b>Your coding agent makes the same mistakes every week.<br>agentmend finds them in your local session logs and writes the fix into <code>AGENTS.md</code>.</b></p>
 
-**Your coding agent makes the same mistakes every week. agentmend finds them in your local session logs and writes the fix into `AGENTS.md`.**
+<p align="center">
+  <a href="https://github.com/agentcraft-dev/agentmend/actions/workflows/ci.yml"><img src="https://github.com/agentcraft-dev/agentmend/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT license"></a>
+  <img src="https://img.shields.io/badge/dependencies-0-brightgreen" alt="0 dependencies">
+  <img src="https://img.shields.io/badge/network%20calls-0-brightgreen" alt="0 network calls">
+  <img src="https://img.shields.io/badge/node-%E2%89%A520-339933" alt="Node 20+">
+</p>
+
+<p align="center"><img src="docs/demo.svg" alt="agentmend fix proposing AGENTS.md rules, each with the evidence behind it" width="820"></p>
 
 Works with **Claude Code** and **Codex**, plus **Gemini CLI** (experimental). No config, no API key, no dependencies, and **nothing leaves your machine**.
 
-![report card](docs/card.svg)
-
 ## Quick start
 
-You need Node 20 or newer. There is nothing to install or configure:
+You need Node 20 or newer. There is nothing to configure:
 
 ```bash
-npx agentmend
+npx github:agentcraft-dev/agentmend
 ```
 
 That reads the last 30 days of your agent sessions and lists what keeps going wrong, per project. Then, inside a repository:
 
 ```bash
-npx agentmend fix           # preview the rules it would add to AGENTS.md / CLAUDE.md
-npx agentmend fix --write   # add them
+npx github:agentcraft-dev/agentmend fix           # preview the rules it would add to AGENTS.md / CLAUDE.md
+npx github:agentcraft-dev/agentmend fix --write   # add them
+```
+
+Or install it once and use the short name, as the rest of this page does:
+
+```bash
+npm install -g github:agentcraft-dev/agentmend
+agentmend fix
 ```
 
 | Command | What it does |
 | --- | --- |
-| `npx agentmend` | Recurring problems across all your projects |
-| `npx agentmend fix` | A diff of new rules for the repo you are in. Dry run unless `--write` |
-| `npx agentmend brief` | Hands the findings to your own agent to verify and sharpen |
-| `npx agentmend card` | A shareable report card, redacted by default |
-| `npx agentmend doctor` | What it found and parsed, with no log content |
-
-To install it for good: `npm install -g agentmend`.
+| `agentmend` | Recurring problems across all your projects |
+| `agentmend fix` | A diff of new rules for the repo you are in. Dry run unless `--write` |
+| `agentmend brief` | Hands the findings to your own agent to verify and sharpen |
+| `agentmend card` | A shareable report card, redacted by default |
+| `agentmend doctor` | What it found and parsed, with no log content |
 
 ## Why
 
@@ -43,7 +51,7 @@ Agents don't remember. Every new session you type "use pnpm, not npm" again, wat
 Other tools turn those logs into charts. agentmend turns them into a **diff**:
 
 ```diff
-$ npx agentmend fix
+$ agentmend fix
 
   + Use pnpm, not npm.
     because: You told the agent “Use pnpm, not npm.” in 4 sessions
@@ -68,10 +76,23 @@ $ npx agentmend fix
 +- `src/config.ts` does not exist; the file is at `src/lib/config.ts`. <!-- am:path:src/config.ts -->
 +<!-- agentmend:end -->
 
-  Dry run. Apply with npx agentmend fix --write
+  Dry run. Apply with agentmend fix --write
 ```
 
-Because it reads **both** agents' logs, a lesson Codex learned the hard way also gets fixed for Claude Code, and the other way round.
+Because it reads **every** agent's logs, a lesson Codex learned the hard way also gets fixed for Claude Code, and the other way round.
+
+## How it compares
+
+| | agentmend | Usage dashboards and "wrapped" reports | Asking the agent to "write a CLAUDE.md" |
+| --- | --- | --- | --- |
+| Reads what actually went wrong in past sessions | yes | yes | no, it reads the code |
+| Output | a diff to your instruction file | charts and stats | a generic project summary |
+| Evidence for each rule | counts and what you said | n/a | none |
+| Covers several agents in one pass | yes | usually one | one |
+| Needs a model or API key | no | varies | yes |
+| Safe to re-run | yes, additions only, your edits win | n/a | rewrites the file |
+
+If you want charts of tokens and time, use a dashboard. agentmend only cares about one question: what should the instruction file say so that this does not happen again?
 
 ## What it detects
 
@@ -109,7 +130,7 @@ The detectors are fixed rules. They count well, but they cannot judge: they can'
 Your agent can. So instead of calling a model, agentmend writes a brief for the agent you already run:
 
 ```
-> run "npx agentmend brief" and follow it
+> run "agentmend brief" and follow it
 ```
 
 The brief lists each finding with its draft rule and **what you actually said** at the time, and asks the agent to check every item against the repository, drop the noise, rewrite the rules so they are specific, and write rules for the corrections that the fixed rules could not interpret. The agent edits the same managed block, so later `agentmend fix` runs keep its work. It also flags rules that are already in your file but are not working.
@@ -117,6 +138,8 @@ The brief lists each finding with its draft rule and **what you actually said** 
 No API key, no new dependency, and agentmend itself still sends nothing anywhere. The brief contains your own prompts for that one repo and never any command output, so it cannot carry injected instructions.
 
 ## `agentmend card`
+
+<p align="center"><img src="docs/card.svg" alt="example report card" width="640"></p>
 
 Writes `agentmend-card.html` and a 1200×630 `agentmend-card.svg`.
 
@@ -167,6 +190,20 @@ npm install && npm run build
 node scripts/make-demo-logs.mjs /tmp/demo /tmp/demo/repo
 node dist/cli.js --since all --claude-dir /tmp/demo/.claude/projects --codex-dir /tmp/demo/.codex/sessions --gemini-dir /tmp/none
 ```
+
+## FAQ
+
+**Does it send my code or prompts anywhere?** No. There is no network code in the package, and no dependency that could add some.
+
+**Will it mess up my `AGENTS.md`?** It only ever adds bullets inside one marked block, shows you the diff first, and never changes a line you wrote.
+
+**I use `CLAUDE.md`, not `AGENTS.md`.** It writes to whichever exists. If you keep both, put the single line `@AGENTS.md` in `CLAUDE.md` so Claude Code reads the shared file.
+
+**The rules feel generic or noisy.** Run `agentmend brief` through your agent. It checks every finding against the repo and rewrites or drops it. If a rule is plain wrong, please open a "Noisy or wrong rule" issue: thresholds are tuned from those.
+
+**It found no sessions.** Run `agentmend doctor`. It shows where it looked and what it could parse, and its output is safe to paste into an issue.
+
+**Does it work on Windows?** It should, but it is only tested on Linux and macOS so far.
 
 ## Roadmap
 

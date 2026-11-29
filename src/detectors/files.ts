@@ -49,7 +49,7 @@ export const editHotspot: Detector = {
       } else if (top === "ambiguous snippet") {
         text = `\`${b.key}\` has many near-identical blocks. When editing it, include enough surrounding lines to make the match unique.`;
       } else {
-        text = `Edits to \`${b.key}\` often miss (${plural(b.count, "failed edit")}). Re-read the exact lines you are changing right before editing, and make small edits.`;
+        text = `Edits to \`${b.key}\` often miss. Re-read the exact lines right before editing, and make small edits.`;
       }
       out.push(
         finding(

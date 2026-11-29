@@ -15,7 +15,7 @@ body:
   - type: textarea
     id: doctor
     attributes:
-      label: Output of `npx agentmend doctor`
+      label: Output of `agentmend doctor`
       render: text
     validations:
       required: true
@@ -23,7 +23,7 @@ body:
     id: command
     attributes:
       label: The command you ran
-      placeholder: npx agentmend fix --since 2w
+      placeholder: agentmend fix --since 2w
   - type: dropdown
     id: agent
     attributes:

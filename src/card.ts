@@ -73,7 +73,7 @@ text{font-family:ui-sans-serif,-apple-system,"Segoe UI",Helvetica,Arial,sans-ser
 ${tileSvg}
 <text class="sub" x="360" y="290">Top repeated mistakes</text>
 ${issueSvg || `<text class="i" x="360" y="335">No repeated mistakes found. Nice.</text>`}
-<text class="f" x="60" y="590">npx agentmend  ·  runs locally, nothing uploaded</text>
+<text class="f" x="60" y="590">runs locally, nothing uploaded</text>
 <text class="f" x="1140" y="590" text-anchor="end">github.com/agentcraft-dev/agentmend</text>
 </svg>`;
 }
@@ -132,6 +132,6 @@ ${issues
     reveal
       ? "<strong>This card includes commands, paths, project names and fixes.</strong> Check it before sharing."
       : "Privacy: this card holds only counts and generic labels. No prompts, code, commands, file names or project names are included. Generate a detailed private version with <code>--reveal</code>."
-  }<br>Generated locally by <a href="https://github.com/agentcraft-dev/agentmend">agentmend</a> v${VERSION}. Run <code>npx agentmend fix</code> in a repo to turn these into AGENTS.md rules.</p>
+  }<br>Generated locally by <a href="https://github.com/agentcraft-dev/agentmend">agentmend</a> v${VERSION}. Run <code>agentmend fix</code> in a repo to turn these into AGENTS.md rules.</p>
 </main></body></html>`;
 }

@@ -19,12 +19,12 @@ keep repeating, and writes the fixes into AGENTS.md / CLAUDE.md.
 Everything runs on your machine. Nothing is uploaded.
 
 Usage
-  npx agentmend [scan]        Recurring problems across all your projects
-  npx agentmend fix           Preview the AGENTS.md rules for the repo you're in
-  npx agentmend fix --write   ...and write them
-  npx agentmend brief         A brief for your own coding agent: it verifies and rewrites the rules
-  npx agentmend card          Shareable HTML + SVG report card (redacted by default)
-  npx agentmend doctor        What was found and parsed (no log content; safe to paste in a bug report)
+  agentmend [scan]        Recurring problems across all your projects
+  agentmend fix           Preview the AGENTS.md rules for the repo you're in
+  agentmend fix --write   ...and write them
+  agentmend brief         A brief for your own coding agent: it verifies and rewrites the rules
+  agentmend card          Shareable HTML + SVG report card (redacted by default)
+  agentmend doctor        What was found and parsed (no log content; safe to paste in a bug report)
 
 Options
   --since <30d|2w|48h|date|all>  How far back to look (default: 30d)
@@ -174,7 +174,7 @@ async function run(values: ReturnType<typeof parseCli>["values"], positionals: s
   console.log(`\n  ${bold("agentmend fix")} ${dim(`${project} · ${plural(sessions.length, "session")} · ${sinceLabel}`)}\n`);
   if (values.check && !values.write) {
     if (plan.changed) {
-      console.log(`  ${yellow("!")} ${plural(plan.rules.length, "new rule")} for ${name}. Run ${cyan("npx agentmend fix")} to see them.\n`);
+      console.log(`  ${yellow("!")} ${plural(plan.rules.length, "new rule")} for ${name}. Run ${cyan("agentmend fix")} to see them.\n`);
       process.exitCode = 1;
     } else console.log(`  ${green("✓")} ${name} is up to date.\n`);
     return;
@@ -196,7 +196,7 @@ async function run(values: ReturnType<typeof parseCli>["values"], positionals: s
     }
     console.log("");
   } else {
-    console.log(`  ${dim("Dry run.")} Apply with ${cyan("npx agentmend fix --write")}${plan.skipped ? dim(` · ${plan.skipped} low-signal finding(s) left out`) : ""}\n`);
+    console.log(`  ${dim("Dry run.")} Apply with ${cyan("agentmend fix --write")}${plan.skipped ? dim(` · ${plan.skipped} low-signal finding(s) left out`) : ""}\n`);
   }
 }
 
