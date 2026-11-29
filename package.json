@@ -1,0 +1,67 @@
+{
+  "name": "agentmend",
+  "version": "0.3.0",
+  "description": "Retro for your coding agents: reads local Claude Code, Codex and Gemini CLI session logs, finds the mistakes they keep repeating, and writes the fix into AGENTS.md / CLAUDE.md. 100% local.",
+  "keywords": [
+    "agent-memory",
+    "agents",
+    "agents-md",
+    "ai-agents",
+    "ai-coding",
+    "claude-code",
+    "claude-md",
+    "cli",
+    "codex",
+    "codex-cli",
+    "coding-agent",
+    "developer-tools",
+    "gemini-cli",
+    "llm",
+    "prompt-engineering",
+    "retrospective",
+    "session-logs"
+  ],
+  "homepage": "https://github.com/agentcraft-dev/agentmend#readme",
+  "bugs": {
+    "url": "https://github.com/agentcraft-dev/agentmend/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/agentcraft-dev/agentmend.git"
+  },
+  "license": "MIT",
+  "author": "agentmend contributors",
+  "type": "module",
+  "bin": {
+    "agentmend": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "pretest": "npm run build",
+    "test": "node --import tsx --test test/*.test.ts",
+    "prepublishOnly": "npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

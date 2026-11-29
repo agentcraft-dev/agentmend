@@ -1,0 +1,24 @@
+name: Noisy or wrong rule
+description: agentmend proposed a rule that is wrong, vague or not worth its place
+labels: [detector]
+body:
+  - type: markdown
+    attributes:
+      value: Detector thresholds are tuned from reports like this. Replace anything private in the rule text with a placeholder.
+  - type: input
+    id: rule
+    attributes:
+      label: The rule, with its key comment
+      placeholder: "- Ask before running `git push`. <!-- am:ask:shell:git push -->"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it wrong or not useful?
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What should it have said, or should it not exist?
